@@ -1,0 +1,58 @@
+{
+  "meeting_id": "transcript",
+  "title": "questionnaire_Technical_Questionnaire",
+  "rows": [
+    {
+      "question": "Please provide the product details & short description on the use case you want to optimize on Intel's Architecture?",
+      "answer": "Assessli is building a Large Behavioral Model (LBM) - a foundational AI system that learns individual behavior, biology, and real-world context to deliver real-time, adaptive intelligence. The platform processes multimodal behavioral data (text, telemetry, interactions) with graph-based causal reasoning for personalized health, learning, and decision support. Over the next 2-3 years, the core objective is to scale the behavioural data flywheel and LBM training while optimizing cost, latency, privacy, and throughput on Intel CPU. Partnering with Intel to optimize cost, latency, and throughput on Intel Xeon 6 architectures through OpenVINO deployment, enabling efficient inference, streaming behavioral graph updates, and high-performance deployment at scale."
+    },
+    {
+      "question": "What are the frameworks used (TensorFlow, Caffe, Keras, etc.)",
+      "answer": "Training / Research: PyTorch with PEFT/LoRA; Serving / Optimization targets: Currently default PyTorch + PEFT is in use, target is to OpenVINO and IPEX; Data / Streaming: [Kafka+Kraft] + Memgraph +MAGE 3; Python Version: 3.12;"
+    },
+    {
+      "question": "What are the topologies? (Alexnet, Inception, KerasNet etc.)",
+      "answer": "BioBERT with LoRA Adapters: Base BioBERT-base-cased-v1.1 (110M params, medical domain) + personalized LoRA adapters (300K-1M params each) for user-specific routing Graph Neural Network (GNN): 3-layer GNN (~1M params) for node classification and link prediction on behavioral graphs Temporal Graph Networks (TGN): Memory module + temporal attention (~3M params) for real-time behavior prediction on streaming graph events"
+    },
+    {
+      "question": "Typical data formats or sources? (Video, image, speech file, others)",
+      "answer": "Time-series behavioral telemetry, Text (conversational queries, medical notes), Graph structures (user-behavior relationships, causal links), Streaming events (user actions, health updates)"
+    },
+    {
+      "question": "What OS (windows/Linux/Unix, etc.)",
+      "answer": "Backend: Ubuntu 24.04 LTS . Enterprise option: Linux on-prem."
+    },
+    {
+      "question": "What are the languages used? (Python, C++ , C etc.)",
+      "answer": "Python (ML + services), TypeScript/JavaScript (web/admin)"
+    },
+    {
+      "question": "Workload details (Inference or Training) and a brief explanation",
+      "answer": "Real-time personalized intent classification (200 concurrent users) using BioBERT, Continual learning per user specific adapters (lightweight fine-tuning) using LoRA. In-memory graph queries, GNN inference, temporal event processing using Memgraph and MAGE."
+    },
+    {
+      "question": "Tools/Library",
+      "answer": "Streaming + feature pipelines; vector DB + graph DB; ML Ops for experiment tracking, model registry, CI/CD; observability stack (metrics/tracing/logs) for inference SLOs."
+    },
+    {
+      "question": "Is the solution on premise? Quantity of servers for training & inference?",
+      "answer": "Primary: Cloud + edge (mobile/PC). On-prem option: supported for regulated enterprise deployments."
+    },
+    {
+      "question": "Is the solution on CSP? Which instance and how many for training & inference?",
+      "answer": "Yes: AWS (c6i.8xlarge for BioBERT) and (c7i.16xlarge for Memgraph+GNNs) and GCP (Cloud Run and Cloud Jobs for backend flows and processing with time taking queues)."
+    },
+    {
+      "question": "Current Training done on GPU / CPU? Provide H/W Details",
+      "answer": "Training: Cloud-based GPU instances (AWS p4d/p5 with A100/H100) for base model training"
+    },
+    {
+      "question": "Current Inference done on GPU / CPU? Provide H/W Details",
+      "answer": "Inference: Cloud-based CPU instances (AWS c6i/c7i)"
+    },
+    {
+      "question": "Company Revenue and Funding",
+      "answer": "Revenue: 5.2M Funding : Yes. 400K USD"
+    }
+  ]
+}
